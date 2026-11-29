@@ -284,6 +284,12 @@ body:has(.deck.fs) #navbar,body:has(.deck.fs) .site-footer,body:has(.deck.fs) #p
 .sl.L-end .wm{left:50%;right:auto;transform:translateX(-50%);bottom:-6%}
 @media(max-width:700px){.sl.L-end{grid-template-areas:"end"!important}.sl .end{max-width:96%}}
 .frame.informe{aspect-ratio:auto;height:clamp(420px,54vw,640px);border-radius:22px;margin-inline:auto}.frame.informe.on{border:2px solid rgba(155,232,216,.35);box-shadow:0 18px 46px rgba(14,8,54,.28)}#recursos .slot.wide .hint{text-align:center}
+/* ===== QR en las diapositivas ===== */
+.deck .sl{--qr:clamp(56px,7cqw,150px);padding-bottom:calc(var(--qr) + 18px)}
+.sl .qr{position:absolute;right:10px;bottom:10px;width:var(--qr);height:var(--qr);
+  padding:4px;background:#fff;border-radius:8px;object-fit:contain;z-index:5}
+/* pasa el número grande del fondo a la izquierda para que no quede detrás del QR */
+.sl:not(.mir):not(.L-end) .wm{right:auto;left:3%}
 </style>
 </head>
 <body>
@@ -581,7 +587,7 @@ const D='<svg class="endart" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid
 +'<g class="bob" style="--d:0">'+VIR(90,95,34)+'</g>'
 +'<g class="bob" style="--d:.8">'+VIR(715,85,24,'#ff9db9')+'</g>'
 +'<g class="bob" style="--d:1.5">'+VIR(80,400,22,C2)+'</g>'
-+'<g class="bob" style="--d:.4">'+VIR(725,395,36)+'</g>'
+//+'<g class="bob" style="--d:.4">'+VIR(725,395,36)+'</g>'
 +'<g class="bob" style="--d:1.1">'+VIR(400,35,14,C4)+'</g>'
 +'<g opacity=".85">'+RNA(150,445,10)+RNA(520,455,9,C2)+RNA(520,28,9,C3)+RNA(140,38,6,C1)+'</g>'
 +[0,1,2].map(k=>'<g class="bob" style="--d:'+k*.4+'">'+AB(30+k*28,255+k*14)+'</g>').join('')
@@ -597,6 +603,8 @@ const pills=S.map((x,ix)=>{const b=document.createElement('button');b.type='butt
 function go(k){i=(k+S.length)%S.length;const s=S[i],p=s[0];
 sl.style.background=G[i%G.length];
 sl.className='sl L-'+LY[i]+(i%2?' mir':'');sl.innerHTML='<span class="wm">'+String(i+1).padStart(2,'0')+'</span><div class="txt"><div class="hd"><div class="k">'+s[1]+'</div><h2>'+s[3]+'</h2></div><ul>'+s[4].map((t,j)=>'<li style="animation-delay:'+(j*.25)+'s">'+t+'</li>').join('')+'</ul></div><div class="art">'+s[5]+'</div>';if(LY[i]==='end')sl.innerHTML=endHTML(s);
+// para añadir el QR
+sl.insertAdjacentHTML('beforeend','<img class="qr" src="qr.png" alt="Código QR">');
 nn.textContent='Diapositiva '+(i+1)+' / '+S.length;pills.forEach((b,ix)=>b.classList.toggle('active',ix===i));
 bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;
 if(auto){bar.style.transition='width 20s linear';bar.style.width='100%'}else{bar.style.transition='width .4s';bar.style.width=((i+1)/S.length*100)+'%'}syncFs();fit()}
